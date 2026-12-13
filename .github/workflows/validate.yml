@@ -1,0 +1,19 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate skill
+        run: bash scripts/validate.sh
+      - name: Check shell scripts parse
+        run: |
+          bash -n install.sh
+          bash -n scripts/validate.sh
+      - name: Install dry run
+        run: bash install.sh --agent all --dry-run
