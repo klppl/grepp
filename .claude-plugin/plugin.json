@@ -1,0 +1,9 @@
+{
+  "name": "smak",
+  "version": "0.1.0",
+  "description": "Personal design skill: UI that looks deliberate, not AI-generated, with UX thinking first. Go + HTMX, static sites, SwiftUI.",
+  "author": { "name": "klppl", "url": "https://github.com/klppl" },
+  "repository": "https://github.com/klppl/smak",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["design", "ui", "ux", "htmx", "swiftui", "anti-slop"]
+}
