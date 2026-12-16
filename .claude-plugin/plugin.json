@@ -1,9 +1,9 @@
 {
-  "name": "smak",
-  "version": "0.1.0",
-  "description": "Personal design skill: UI that looks deliberate, not AI-generated, with UX thinking first. Go + HTMX, static sites, SwiftUI.",
+  "name": "grepp",
+  "version": "0.2.0",
+  "description": "Personal skills for coding agents: smak (design that looks deliberate, UX first) and ship-it (commit and push straight to main, no PR).",
   "author": { "name": "klppl", "url": "https://github.com/klppl" },
-  "repository": "https://github.com/klppl/smak",
+  "repository": "https://github.com/klppl/grepp",
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": ["design", "ui", "ux", "htmx", "swiftui", "anti-slop"]
+  "keywords": ["design", "ui", "ux", "htmx", "swiftui", "anti-slop", "git", "workflow"]
 }

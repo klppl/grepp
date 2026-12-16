@@ -1,6 +1,6 @@
 # Credits
 
-smak is written from scratch, in its own words. These projects shaped its ideas; no text was copied from them.
+The skills here are written from scratch, in their own words. These projects shaped smak's ideas; no text was copied from them.
 
 ## Hallmark (github.com/Nutlope/hallmark, MIT License)
 
@@ -35,4 +35,4 @@ smak is written from scratch, in its own words. These projects shaped its ideas;
 
 ## License
 
-smak itself is under the [Lagom License](LICENSE).
+grepp and its skills are under the [Lagom License](LICENSE).

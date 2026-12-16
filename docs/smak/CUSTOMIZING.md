@@ -71,4 +71,4 @@ Semver-ish:
 - **Minor** (0.x.0): new gates, a new platform, a new command, changed flow.
 - **Major**: removed commands, or changes that make old `.smak/` files mean something different.
 
-Record changes under `## Unreleased` in `CHANGELOG.md` as you go. To release, rename it to the version and date, and bump the version in `skills/smak/SKILL.md` (`metadata.version`), `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. Tag it `vX.Y.Z` if you want.
+Record changes under `## Unreleased` in `CHANGELOG.md` as you go. To release, rename it to the version and date, and bump `metadata.version` in `skills/smak/SKILL.md`. The repo version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` moves when any skill is released. Tag it `vX.Y.Z` if you want.

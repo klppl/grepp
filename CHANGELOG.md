@@ -1,8 +1,16 @@
 # Changelog
 
-Semver-ish; see docs/CUSTOMIZING.md § Versioning. Newest first.
+Semver-ish; see docs/smak/CUSTOMIZING.md § Versioning. Newest first. Lines start with the skill they touch.
 
 ## Unreleased
+
+## 0.2.0 · 2026-12-16
+
+The repo is now **grepp**, a home for several skills (moved from github.com/klppl/smak, history kept).
+
+- ship-it 0.1.0: new skill. Commits all work, rebases onto `origin/main`, pushes with `HEAD:main` (no PR, no force push), then updates the checkout that has `main`. Handles linked worktrees (Orca).
+- repo: `install.sh` installs every folder in `skills/` and takes `--skill NAME`; `scripts/validate.sh` checks every skill; plugin renamed to `grepp`; smak docs moved to `docs/smak/`.
+- smak: unchanged (0.1.0).
 
 ## 0.1.0 · 2026-12-13
 

@@ -1,20 +1,36 @@
-# smak
+# grepp
 
-My personal design skill for coding agents. *Smak* is Swedish for taste.
-It makes the UI I build with agents look deliberate instead of generated, and makes the agent think about the user problem before it touches pixels.
-One folder, following the open [Agent Skills](https://agentskills.io) standard, so it works in Claude Code, Codex CLI and Antigravity.
+My personal skills for coding agents, one folder each under `skills/`. Each follows the open [Agent Skills](https://agentskills.io) standard, so it works in Claude Code, Codex CLI and Antigravity (and in Orca, which runs those agents). Each skill is its own command: `/name` in Claude Code and Antigravity, `$name` in Codex.
+
+| Skill | What it does |
+| --- | --- |
+| [smak](skills/smak/SKILL.md) | Design: UI that looks deliberate instead of generated, with the user problem thought through first. Go + HTMX, static sites, SwiftUI. |
+| [ship-it](skills/ship-it/SKILL.md) | Commit everything and put it straight on `main`: rebase, push, update the main checkout. No pull request. Works from Orca worktrees. |
 
 ## Install
 
 ```sh
-git clone https://github.com/klppl/smak ~/GitHub/smak && ~/GitHub/smak/install.sh
+git clone https://github.com/klppl/grepp ~/GitHub/grepp && ~/GitHub/grepp/install.sh
 ```
 
-This symlinks `skills/smak` into every agent it finds, so a `git pull` updates them all. Options: `--agent claude|codex|antigravity|all`, `--project`, `--uninstall`, `--dry-run`. As a Claude Code plugin instead: `/plugin marketplace add klppl/smak`, then `/plugin install smak@smak` (it's then invoked as `/smak:smak`).
+This symlinks every folder in `skills/` into every agent it finds, so a `git pull` updates them all. Options: `--skill NAME`, `--agent claude|codex|antigravity|all`, `--project`, `--uninstall`, `--dry-run`. As a Claude Code plugin instead: `/plugin marketplace add klppl/grepp`, then `/plugin install grepp@grepp` (skills are then invoked as `/grepp:smak`, `/grepp:ship-it`).
 
-## Commands
+To add a skill: make `skills/<name>/SKILL.md`, run `scripts/validate.sh`, then `./install.sh`.
 
-Use `/smak` in Claude Code and Antigravity, `$smak` in Codex.
+## ship-it
+
+```
+/ship-it
+/ship-it fix typo on the booking page
+```
+
+Commits all changes (leaving secret-looking files out), runs the checks the project's AGENTS.md names, rebases onto `origin/main`, pushes with `git push origin HEAD:main`, then fast-forwards whichever checkout has `main`. It never force-pushes, never opens a PR, and stops on conflicts or failed checks. Text after the command is a hint for the commit message.
+
+## smak
+
+*Smak* is Swedish for taste. It makes the UI I build with agents look deliberate instead of generated, and makes the agent think about the user problem before it touches pixels.
+
+### Commands
 
 | Command | What it does | Writes |
 | --- | --- | --- |
@@ -24,7 +40,7 @@ Use `/smak` in Claude Code and Antigravity, `$smak` in Codex.
 | `/smak note <rule>` | Teach it a taste rule. | `skills/smak/references/taste.md` (in this repo) |
 | `/smak` | Short help. | nothing |
 
-## Examples
+### Examples
 
 **A landing page**
 ```
@@ -44,14 +60,12 @@ No code. It writes `.smak/brief.md`: who (you, on your phone in the morning), th
 ```
 It suggests the Visual section, you say "iOS instead", and it adds `T-23` there with a dated line in the Learned log.
 
-## How it evolves
+### How it evolves
 
 `references/taste.md` is mine and changes most. `/smak note` adds a rule with an ID and a date; the Learned log at the bottom shows what changed and when. Gates, slop tells and anti-patterns have stable IDs, so a project's `.smak/decisions.md` can say "overrode R-07 because…" and that stays meaningful. Precedence: **Floor gates > taste.md > Reflex defaults**.
 
 ## Docs
 
-- [How to use](docs/HOW-TO-USE.md): every command, the files it creates, overriding a rule
-- [Customizing](docs/CUSTOMIZING.md): adding taste rules, slop tells, gates, platforms, commands; versioning
-- [Smoke tests](docs/SMOKE-TESTS.md): one prompt per platform to check it behaves
+- smak: [how to use](docs/smak/HOW-TO-USE.md) (every command, the files it creates, overriding a rule), [customizing](docs/smak/CUSTOMIZING.md) (taste rules, slop tells, gates, platforms, commands; versioning), [smoke tests](docs/smak/SMOKE-TESTS.md)
 - [AGENTS.md](AGENTS.md): rules for agents editing this repo
 - [CHANGELOG](CHANGELOG.md) · [Credits](CREDITS.md) · [License](LICENSE) (Lagom)

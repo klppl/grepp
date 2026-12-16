@@ -1,14 +1,14 @@
 {
-  "name": "smak",
+  "name": "grepp",
   "owner": { "name": "klppl", "url": "https://github.com/klppl" },
-  "metadata": { "description": "smak: personal design skill for coding agents." },
+  "metadata": { "description": "grepp: personal skills for coding agents." },
   "plugins": [
     {
-      "name": "smak",
+      "name": "grepp",
       "source": "./",
-      "description": "Personal design skill: UI that looks deliberate, not AI-generated, with UX thinking first.",
-      "version": "0.1.0",
-      "category": "design"
+      "description": "Personal skills: smak (design) and ship-it (straight to main).",
+      "version": "0.2.0",
+      "category": "productivity"
     }
   ]
 }

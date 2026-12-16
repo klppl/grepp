@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate skill
+      - name: Validate skills
         run: bash scripts/validate.sh
       - name: Check shell scripts parse
         run: |

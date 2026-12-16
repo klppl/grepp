@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# validate.sh: structural checks for the smak skill. No dependencies beyond bash, grep, sed, awk
-# (python3 is used for the JSON check when present).
+# validate.sh: structural checks for every skill in skills/. No dependencies beyond bash, grep,
+# sed, awk (python3 is used for the JSON check when present).
 #
-# Checks:
+# Checks, for every skill:
 #   1. SKILL.md frontmatter: present, `name` matches the folder and the Agent Skills name rules,
 #      `description` present and within 1024 characters.
 #   2. SKILL.md is within its line budget.
-#   3. Every relative Markdown link in the skill folder points at a file that exists.
+#   3. Every relative Markdown link in the skill folder points at a file that exists, and every
+#      file in references/ is linked from somewhere.
+# For smak only:
 #   4. Rule IDs are unique across gates, slop, anti-patterns and taste, use the right prefix
 #      for their file, and every ID mentioned anywhere in the skill is defined.
 #   5. taste.md still has its Learned log.
@@ -17,9 +19,6 @@
 set -u
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
-SKILL_DIR="$ROOT/skills/smak"
-SKILL="$SKILL_DIR/SKILL.md"
-REFS="$SKILL_DIR/references"
 
 MAX_SKILL_LINES=250
 MAX_DESC=1024
@@ -31,10 +30,16 @@ pass() { printf 'ok    %s\n' "$*"; }
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
+check_skill() {
+SKILL_DIR="$1"
+SKILL="$SKILL_DIR/SKILL.md"
+REFS="$SKILL_DIR/references"
+echo "== skills/$(basename "$SKILL_DIR")"
+
 # 1. Frontmatter -------------------------------------------------------------
 if [ ! -f "$SKILL" ]; then
   fail "SKILL.md missing at $SKILL"
-  exit 1
+  return
 fi
 
 if [ "$(head -n 1 "$SKILL")" != "---" ]; then
@@ -108,7 +113,7 @@ fi
 
 # Every reference file is linked from SKILL.md or from another reference (no orphans).
 orphans=0
-while IFS= read -r f; do
+[ -d "$REFS" ] && while IFS= read -r f; do
   base="$(basename "$f")"
   linkers="$(grep -lF "$base" $(cat "$TMP/mdfiles") | grep -vF "$f" || true)"
   if [ -z "$linkers" ]; then
@@ -116,9 +121,24 @@ while IFS= read -r f; do
     orphans=$((orphans + 1))
   fi
 done <<EOF
-$(find "$REFS" -name '*.md' | sort)
+$(find "$REFS" -name '*.md' 2>/dev/null | sort)
 EOF
-[ "$orphans" -eq 0 ] && pass "references: no orphan files"
+[ "$orphans" -eq 0 ] && [ -d "$REFS" ] && pass "references: no orphan files"
+}
+
+found=0
+for d in "$ROOT"/skills/*/; do
+  d="${d%/}"
+  found=$((found + 1))
+  check_skill "$d"
+  echo
+done
+[ "$found" -gt 0 ] || fail "no skill folders in skills/"
+
+# smak only: rule IDs and the taste log --------------------------------------
+echo "== smak rules"
+SKILL_DIR="$ROOT/skills/smak"
+REFS="$SKILL_DIR/references"
 
 # 4. Rule IDs ----------------------------------------------------------------
 # Definitions:
@@ -180,6 +200,8 @@ else
 fi
 
 # 6. JSON --------------------------------------------------------------------
+echo
+echo "== repo"
 for j in "$ROOT/.claude-plugin/plugin.json" "$ROOT/.claude-plugin/marketplace.json"; do
   if [ ! -f "$j" ]; then
     fail "missing ${j#$ROOT/}"

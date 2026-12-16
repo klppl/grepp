@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh: symlink the smak skill into each coding agent's skills folder.
+# install.sh: symlink every skill in skills/ into each coding agent's skills folder.
 #
 # Symlinks, not copies: a `git pull` in this repo updates every agent at once.
 # Works with macOS's default bash 3.2 and with Linux bash.
@@ -18,9 +18,8 @@
 
 set -eu
 
-SKILL_NAME="smak"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd -P)"
-SRC="$REPO_DIR/skills/$SKILL_NAME"
+ONLY=""
 
 AGENT="detected"
 MODE="install"
@@ -33,18 +32,20 @@ usage() {
   cat <<'EOF'
 Usage: ./install.sh [options]
 
-Symlink skills/smak into your coding agents' skills folders.
+Symlink each skill in skills/ into your coding agents' skills folders.
 
 Options:
   --agent NAME   claude | codex | antigravity | all   (default: every agent found on this machine)
+  --skill NAME   only this skill (default: all of them)
   --project      install into ./.claude/skills and ./.agents/skills of the current folder
-  --uninstall    remove smak symlinks (never touches real folders)
+  --uninstall    remove this repo's symlinks (never touches real folders)
   --dry-run      print what would happen, change nothing
   -h, --help     show this help
 
 Examples:
   ./install.sh                     # every detected agent, user level
   ./install.sh --agent codex
+  ./install.sh --skill ship-it
   ./install.sh --project           # current project only
   ./install.sh --uninstall --dry-run
 EOF
@@ -56,6 +57,10 @@ while [ $# -gt 0 ]; do
       [ $# -ge 2 ] || { echo "error: --agent needs a value" >&2; exit 2; }
       AGENT="$2"; shift 2 ;;
     --agent=*) AGENT="${1#--agent=}"; shift ;;
+    --skill)
+      [ $# -ge 2 ] || { echo "error: --skill needs a value" >&2; exit 2; }
+      ONLY="$2"; shift 2 ;;
+    --skill=*) ONLY="${1#--skill=}"; shift ;;
     --project) SCOPE="project"; shift ;;
     --uninstall) MODE="uninstall"; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
@@ -69,8 +74,19 @@ case "$AGENT" in
   *) echo "error: --agent must be claude, codex, antigravity or all" >&2; exit 2 ;;
 esac
 
-if [ ! -f "$SRC/SKILL.md" ]; then
-  echo "error: $SRC/SKILL.md not found; run this from a clone of the smak repo" >&2
+# Which skills? Every folder in skills/ that holds a SKILL.md.
+skills=""
+for d in "$REPO_DIR"/skills/*/; do
+  [ -f "$d/SKILL.md" ] || continue
+  n="$(basename "$d")"
+  if [ -z "$ONLY" ] || [ "$ONLY" = "$n" ]; then skills="$skills $n"; fi
+done
+if [ -z "$skills" ]; then
+  if [ -n "$ONLY" ]; then
+    echo "error: no skill named '$ONLY' in $REPO_DIR/skills" >&2
+  else
+    echo "error: no skills found in $REPO_DIR/skills; run this from a clone of the grepp repo" >&2
+  fi
   exit 1
 fi
 
@@ -89,8 +105,9 @@ detect() {
   esac
 }
 
-# Print the target paths for one agent, one per line.
+# Print the target paths for one agent and one skill, one per line.
 targets_for() {
+  SKILL_NAME="$2"
   if [ "$SCOPE" = "project" ]; then
     case "$1" in
       claude)            echo "$PWD/.claude/skills/$SKILL_NAME" ;;
@@ -124,7 +141,7 @@ link_one() {
     return
   fi
   if [ -e "$target" ]; then
-    warn "$target exists and is not a symlink; left it alone. Move it away and re-run to link smak."
+    warn "$target exists and is not a symlink; left it alone. Move it away and re-run to link it."
     return
   fi
   say "  link      $target -> $SRC"
@@ -147,7 +164,7 @@ unlink_one() {
     return
   fi
   if [ -e "$target" ]; then
-    warn "$target is a real folder, not a smak symlink; left it alone."
+    warn "$target is a real folder, not a symlink; left it alone."
     return
   fi
   say "  absent    $target"
@@ -173,21 +190,24 @@ else
 fi
 
 [ "$DRY_RUN" -eq 1 ] && say "Dry run: nothing will change."
-say "smak: $MODE ($SCOPE) from $SRC"
+say "grepp: $MODE ($SCOPE) from $REPO_DIR/skills:$skills"
 
 seen=" "
 for a in $agents; do
   say "$a:"
-  # A here-doc rather than a pipe keeps the counters in this shell and survives spaces in paths.
-  while IFS= read -r t; do
-    [ -n "$t" ] || continue
-    # In project mode codex and antigravity share .agents/skills; handle each path once.
-    case "$seen" in *"|$t|"*) say "  shared    $t (see above)"; continue ;; esac
-    seen="$seen|$t|"
-    if [ "$MODE" = "install" ]; then link_one "$t"; else unlink_one "$t"; fi
-  done <<EOF
-$(targets_for "$a")
+  for s in $skills; do
+    SRC="$REPO_DIR/skills/$s"
+    # A here-doc rather than a pipe keeps the counters in this shell and survives spaces in paths.
+    while IFS= read -r t; do
+      [ -n "$t" ] || continue
+      # In project mode codex and antigravity share .agents/skills; handle each path once.
+      case "$seen" in *"|$t|"*) say "  shared    $t (see above)"; continue ;; esac
+      seen="$seen|$t|"
+      if [ "$MODE" = "install" ]; then link_one "$t"; else unlink_one "$t"; fi
+    done <<EOF
+$(targets_for "$a" "$s")
 EOF
+  done
 done
 
 if [ "$DRY_RUN" -eq 1 ]; then
@@ -196,5 +216,5 @@ else
   say "Done: $CHANGES change(s), $WARNINGS warning(s)."
 fi
 if [ "$MODE" = "install" ] && [ "$DRY_RUN" -eq 0 ] && [ "$CHANGES" -gt 0 ]; then
-  say "Restart your agent (or run /skills reload in Antigravity), then try: /smak  (Codex: \$smak)"
+  say "Restart your agent (or run /skills reload in Antigravity), then try: /smak or /ship-it  (Codex: \$smak, \$ship-it)"
 fi
