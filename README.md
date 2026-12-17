@@ -5,7 +5,7 @@ My personal skills for coding agents, one folder each under `skills/`. Each foll
 | Skill | What it does |
 | --- | --- |
 | [smak](skills/smak/SKILL.md) | Design: UI that looks deliberate instead of generated, with the user problem thought through first. Go + HTMX, static sites, SwiftUI. |
-| [ship-it](skills/ship-it/SKILL.md) | Commit everything and put it straight on `main`: rebase, push, update the main checkout. No pull request. Works from Orca worktrees. |
+| [ship-it](skills/ship-it/SKILL.md) | Ship everything straight to `main`: commit in every worktree, rebase and push each branch, then remove the worktrees and delete the shipped branches. No pull request. |
 
 ## Install
 
@@ -24,7 +24,7 @@ To add a skill: make `skills/<name>/SKILL.md`, run `scripts/validate.sh`, then `
 /ship-it fix typo on the booking page
 ```
 
-Commits all changes (leaving secret-looking files out), runs the checks the project's AGENTS.md names, rebases onto `origin/main`, pushes with `git push origin HEAD:main`, then fast-forwards whichever checkout has `main`. It never force-pushes, never opens a PR, and stops on conflicts or failed checks. Text after the command is a hint for the commit message.
+Ships the whole repo. Commits uncommitted changes in every worktree (leaving secret-looking files out), then for each local branch in turn: rebases onto `origin/main`, runs the checks the project's AGENTS.md names, and pushes with `git push origin HEAD:main`. Afterwards it fast-forwards the main checkout, removes the linked worktrees, and deletes the shipped local branches and their remote copies. It never force-pushes, never opens a PR, never uses `--force` or `branch -D`, and stops on conflicts or failed checks. Text after the command is a hint for the commit messages, or names branches to leave out (`/ship-it skip experiment`).
 
 ## smak
 

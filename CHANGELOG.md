@@ -4,6 +4,8 @@ Semver-ish; see docs/smak/CUSTOMIZING.md § Versioning. Newest first. Lines star
 
 ## Unreleased
 
+- ship-it 0.2.0: ships the whole repo, not just this checkout. Commits uncommitted work in every worktree, rebases and pushes every local branch to `main` one at a time, then removes linked worktrees (no `--force`) and deletes shipped local branches (`-d`) and their fully contained remote branches.
+
 ## 0.2.0 · 2026-12-16
 
 The repo is now **grepp**, a home for several skills (moved from github.com/klppl/smak, history kept).

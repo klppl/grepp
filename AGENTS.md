@@ -4,7 +4,7 @@ Rules for any coding agent editing this repo. If you were asked to *use* a skill
 
 ## Layout
 
-- `skills/<name>/SKILL.md`: one folder per skill; the folder name is the command. Today: `smak` (design) and `ship-it` (commit and push straight to main).
+- `skills/<name>/SKILL.md`: one folder per skill; the folder name is the command. Today: `smak` (design) and `ship-it` (ship every worktree and branch straight to main, then clean up).
 - `skills/<name>/references/`: optional, loaded only when that skill's SKILL.md says so.
 - `install.sh`: symlinks every skill folder into each agent. `scripts/validate.sh`: structural checks for every skill, run in CI.
 - `docs/<skill>/`: for the owner, not loaded by agents.
@@ -30,5 +30,5 @@ Rules for any coding agent editing this repo. If you were asked to *use* a skill
 
 ## Rules for ship-it
 
-1. **Never loosen the safety list** (no force push, no PR, no `--no-verify`, no secret files, no removing worktrees) without the owner asking for that change.
+1. **Never loosen the safety list** (no force push, no PR, no `--no-verify`, no secret files, no `--force` worktree removal or `branch -D`, never removing a worktree or branch whose work is not on `origin/main`) without the owner asking for that change.
 2. **Pushing to the default branch is the point.** Don't add confirmation prompts to the normal path; stop only on the conditions the skill lists.
