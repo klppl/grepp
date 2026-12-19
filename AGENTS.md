@@ -4,7 +4,7 @@ Rules for any coding agent editing this repo. If you were asked to *use* a skill
 
 ## Layout
 
-- `skills/<name>/SKILL.md`: one folder per skill; the folder name is the command. Today: `smak` (design) and `ship-it` (ship every worktree and branch straight to main, then clean up).
+- `skills/<name>/SKILL.md`: one folder per skill; the folder name is the command. Today: `smak` (design), `rensa` (code cleanup) and `ship-it` (ship every worktree and branch straight to main, then clean up).
 - `skills/<name>/references/`: optional, loaded only when that skill's SKILL.md says so.
 - `install.sh`: symlinks every skill folder into each agent. `scripts/validate.sh`: structural checks for every skill, run in CI.
 - `docs/<skill>/`: for the owner, not loaded by agents.
@@ -27,6 +27,12 @@ Rules for any coding agent editing this repo. If you were asked to *use* a skill
 3. **Prefixes belong to files.** `F-` Floor, `R-` Reflex, `X-` Finish in `gates.md`; `S-`/`SW-` in `slop.md`; `D-`/`A-` in `anti-patterns.md`; `T-` in `taste.md`. A new prefix means updating `validate.sh` too.
 4. **No framework assumptions.** Targets are Go `html/template` + HTMX, static HTML/CSS and SwiftUI. Never add React, Next.js or Tailwind guidance.
 5. **taste.md is the owner's.** Only change it when asked, and log additions in its Learned section with the date.
+
+## Rules for rensa
+
+1. **Behaviour preservation and the test gate are the point.** Never add a path that edits code without a passing test run before and after.
+2. **IDs are stable.** `K-` IDs in `references/catalog.md` are never renumbered or reused; retire by striking through, as in smak.
+3. **Language-neutral core, Go first.** Examples lead with Go; other languages are named where the pattern looks different.
 
 ## Rules for ship-it
 

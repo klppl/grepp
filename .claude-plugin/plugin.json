@@ -1,7 +1,7 @@
 {
   "name": "grepp",
   "version": "0.2.0",
-  "description": "Personal skills for coding agents: smak (design that looks deliberate, UX first) and ship-it (commit and push straight to main, no PR).",
+  "description": "Personal skills for coding agents: smak (design that looks deliberate, UX first), rensa (remove AI coding slop, behaviour unchanged) and ship-it (commit and push straight to main, no PR).",
   "author": { "name": "klppl", "url": "https://github.com/klppl" },
   "repository": "https://github.com/klppl/grepp",
   "license": "SEE LICENSE IN LICENSE",

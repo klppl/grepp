@@ -16,7 +16,7 @@ How to check: open the actual files. On the web, test at 320px and 1280px wide, 
 
 | ID | Rule | How to check |
 | --- | --- | --- |
-| F-01 | No invented facts: no made-up numbers, stats, quotes, testimonials, reviews, logos, prices, dates or names. Missing facts are placeholders, listed in the hand-back. | Every concrete claim traces to the owner, the project, or a placeholder. |
+| F-01 | No invented facts: no made-up numbers, stats, quotes, testimonials, reviews, logos, prices, dates or names, and no unbacked trust claims (certifications like SOC 2 or ISO 27001, "bank-grade security", uptime figures). Missing facts are placeholders, listed in the hand-back. | Every concrete claim traces to the owner, the project, or a placeholder. |
 | F-02 | Text contrast meets WCAG AA: 4.5:1 for body text, 3:1 for large text (24px, or 18.66px bold) and for UI component boundaries and focus indicators. In both light and dark mode. | Compute the ratio for each text/background pair from the tokens. |
 | F-03 | Every interactive element is reachable and usable by keyboard (web) or VoiceOver/Switch Control (iOS), in a logical order. | Tab through; on iOS, check element order and actions. |
 | F-04 | Focus is always visible: a clear `:focus-visible` style on every interactive element, never `outline: none` without a replacement. | Grep for `outline: none` / `outline: 0`; tab through. |

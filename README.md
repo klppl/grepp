@@ -5,6 +5,7 @@ My personal skills for coding agents, one folder each under `skills/`. Each foll
 | Skill | What it does |
 | --- | --- |
 | [smak](skills/smak/SKILL.md) | Design: UI that looks deliberate instead of generated, with the user problem thought through first. Go + HTMX, static sites, SwiftUI. |
+| [rensa](skills/rensa/SKILL.md) | Code: find and remove AI coding slop (rebuilt helpers, one-implementation interfaces, swallowed errors, narrating comments) without changing behaviour. Report first, tests decide. Go first. |
 | [ship-it](skills/ship-it/SKILL.md) | Ship everything straight to `main`: commit in every worktree, rebase and push each branch, then remove the worktrees and delete the shipped branches. No pull request. |
 
 ## Install
@@ -25,6 +26,17 @@ To add a skill: make `skills/<name>/SKILL.md`, run `scripts/validate.sh`, then `
 ```
 
 Ships the whole repo. Commits uncommitted changes in every worktree (leaving secret-looking files out), then for each local branch in turn: rebases onto `origin/main`, runs the checks the project's AGENTS.md names, and pushes with `git push origin HEAD:main`. Afterwards it fast-forwards the main checkout, removes the linked worktrees, and deletes the shipped local branches and their remote copies. It never force-pushes, never opens a PR, never uses `--force` or `branch -D`, and stops on conflicts or failed checks. Text after the command is a hint for the commit messages, or names branches to leave out (`/ship-it skip experiment`).
+
+## rensa
+
+```
+/rensa                      report slop in this branch's changes
+/rensa internal/store       report on a path
+/rensa fix K-01 K-08        fix approved findings, one pattern at a time
+/rensa guard add CSV export build something new without adding slop
+```
+
+Runs the project's checks first and only edits code the tests cover. Each fix is one pattern, followed by a full test run; a red run undoes it. Bugs it finds are reported, not fixed quietly. The pattern catalog (K-01 to K-16) is in `skills/rensa/references/catalog.md`.
 
 ## smak
 

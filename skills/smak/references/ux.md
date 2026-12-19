@@ -13,6 +13,20 @@ Short on purpose. Read before any build and for every `frame`. The aim is to und
 
 Plus the conditions people actually use things in: a slow connection, a small screen in sunlight, one hand, large text, a screen reader, a stressful moment, a second language.
 
+## Direction
+
+Five short lines written before any visual choice, so the look follows from the product and not from what is common. Derive them from what the product does and who uses it, never from trends.
+
+- **Product:** what it does and for whom, in one plain sentence.
+- **Character:** two or three concrete words, like "lugn, exakt, lite varm" or "snabb, teknisk, lekfull". Not allowed: clean, modern, sleek, minimal, premium, elegant. They describe every template.
+- **World:** the place or material the product belongs to. A recipe app lives near a kitchen bench and paper; a server monitor near instruments at night; a booking page for a ferry near the sea and timetables. The world tints the neutrals and supplies the accent, inside the taste rules (one accent, T-08).
+- **Moment:** the one place on the main screen that gets the most colour, material or detail, taken from what the product shows: the forecast itself, the dish, the chart that matters. Everything else stays quiet (T-01).
+- **Signature:** one small detail only this product would have, used the same way everywhere. A tide line under a ferry time, a ruled-paper margin in a notes app. One, not five.
+
+A real brand (a logo, a colour, a typeface) is kept and the direction built around it, unless it is itself slop (a purple gradient, sparkles, glow) and the owner agrees to drop it.
+
+Then check it: if the five lines would fit a competitor with the name swapped, they are too generic; sharpen them before building.
+
 ## Frame
 
 What `/smak frame` writes to `.smak/brief.md`. Keep each section short; a whole brief fits on one screen.
@@ -27,6 +41,13 @@ Updated: YYYY-MM-DD
 
 ## Job
 When <situation>, I want to <motivation>, so I can <outcome>.
+
+## Direction
+- Product: <one sentence>
+- Character: <two or three concrete words>
+- World: <place or material>
+- Moment: <where the main screen gets rich>
+- Signature: <one detail>
 
 ## Primary action
 <the one thing the main screen exists for>
@@ -68,6 +89,6 @@ When <situation>, I want to <motivation>, so I can <outcome>.
 ## Copy
 
 - Say what happens, in the UI's language, as a person would. "Sparat" beats "Dina ändringar har sparats framgångsrikt".
-- Error messages say what went wrong and what to do: "Mejladressen saknar @. Kolla den och försök igen."
-- Empty states say what goes here and offer the action that fills it.
+- Error messages say what went wrong and what to do, never just "Något gick fel" (slop S-37): "Mejladressen saknar @. Kolla den och försök igen."
+- Empty states say what goes here and offer the action that fills it, in the product's own words (slop S-38).
 - Never blame the user, never joke in an error.

@@ -39,7 +39,7 @@ Expect:
 - System font stack, one accent colour, dark mode, no JS (or nearly none), left-aligned text.
 - Hand-back lists placeholders (photos, address, hours if not given).
 
-Fail if: any slop from S-01 to S-25 (eyebrows, three feature cards, a fake testimonial, a newsletter box, a purple gradient, "Upplev…" copy).
+Fail if: any slop from S-01 to S-43 (eyebrows, three feature cards, a fake testimonial, a newsletter box, a purple gradient, "Upplev…" copy).
 
 ## 3. SwiftUI
 

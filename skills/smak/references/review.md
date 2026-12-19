@@ -11,10 +11,11 @@ Work in this order and stop reading once you have enough to judge:
 1. **Floor.** Walk every F- gate that applies to the platform. Each failure is a finding, with the file and line.
 2. **Job.** From the brief, what is the primary action? Is it obviously the main thing on the main screen? Would a first-time visitor know what to do within five seconds?
 3. **States.** Are empty, loading, error and success designed, or only the happy path?
-4. **Slop.** Which slop IDs are present? Name each with its location.
-5. **Taste.** Which taste rules (T- IDs) does it break?
-6. **Copy.** Is any line marketing-speak, invented, or written in a different language from the rest? Would a Swede say it that way?
-7. **Reflex.** Which R- rules are broken without a matching entry in `.smak/decisions.md`?
+4. **Slop.** Which slop IDs are present? Name each with its location, and give the count of different tells (the stack). Then the escape test: would this page fit any similar product with the name swapped? If so, which choices made it generic (S-26 to S-30 are the usual suspects)?
+5. **Direction.** If the brief has a direction (product, character, world, moment, signature), can you see it in the result? Name where, or say it's missing.
+6. **Taste.** Which taste rules (T- IDs) does it break?
+7. **Copy.** Is any line marketing-speak, invented, or written in a different language from the rest? Would a Swede say it that way?
+8. **Reflex.** Which R- rules are broken without a matching entry in `.smak/decisions.md`?
 
 Answer in this shape, nothing more:
 

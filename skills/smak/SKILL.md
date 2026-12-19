@@ -3,7 +3,7 @@ name: smak
 description: "Personal design skill for building UI that looks deliberate, not AI-generated, and for thinking through the user problem before touching pixels. Use for UI and frontend work, landing pages, web design, HTML/CSS pages, Go html/template and HTMX views, static sites, and SwiftUI views and screens. Commands: build (default, `smak <prompt>`), `redesign <path>`, `frame <idea or path>`, `note <rule>`; bare `smak` prints help. Not for backend-only work, and never assumes React or Next.js."
 license: Lagom (see LICENSE in the repo root)
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # smak
@@ -59,10 +59,10 @@ For `/smak <prompt>`.
    - *The one job:* what the person using this should be able to do.
 
    Skip the question if the prompt or `.smak/brief.md` already answers it. If the owner says "go ahead", infer what you can, list your inferences in one line, and use placeholders for every fact.
-2. **Brief.** Write a short brief in the chat (5 to 8 lines): who it's for, the one primary action, the screens or sections in order, which platform file applies, which taste rules matter most here, and any Reflex rule you expect to override and why. If `.smak/brief.md` exists, the brief builds on it rather than replacing it.
+2. **Brief.** Write a short brief in the chat (8 to 12 lines): who it's for, the one primary action, the five direction lines (product, character, world, moment, signature; see [ux](references/ux.md#direction)), the screens or sections in order, which platform file applies, which taste rules matter most here, and any Reflex rule you expect to override and why. If `.smak/brief.md` exists, the brief builds on it rather than replacing it, including any direction it already has.
 3. **Most important screen first.** Build only the screen or section that carries the primary action (the hero of a landing page, the main list of an app, the main view of an iOS screen) and the minimum shell around it. Walk the Floor gates on it. Then **stop** and ask for feedback. Do not build the rest yet.
 4. **The rest.** After feedback, build the remaining screens and every state: empty, loading, error, success (see [ux](references/ux.md)).
-5. **Gates.** Walk [gates](references/gates.md): fix every Floor failure; fix every Reflex hit or override it with a logged reason (below); answer Finish items when cheap. Scan [slop](references/slop.md) for tells and remove them.
+5. **Gates.** Walk [gates](references/gates.md): fix every Floor failure; fix every Reflex hit or override it with a logged reason (below); answer Finish items when cheap. Scan [slop](references/slop.md) for tells and remove them; check the result against the direction so it doesn't land on the next default.
 6. **Review.** If your environment can start a subagent with a fresh context, give it [review](references/review.md) plus the changed file paths, the brief and the platform file, and nothing about your intent. Act on its verdict. If you cannot start one, re-read [review](references/review.md) and review your own work against it as a stranger would, from the files, not from memory.
 7. **Hand back** (see [Hand-back](#hand-back)).
 
@@ -71,7 +71,7 @@ For `/smak <prompt>`.
 For `/smak redesign <path>`. Rebuild the look; keep the content and the wiring. Follow [redesign](references/redesign.md):
 
 1. Take the **before inventory** of the target (content, links, form fields, `hx-*` attributes, routes and handlers, or for SwiftUI the bindings, actions and navigation) and save it to `.smak/redesign-before.md`.
-2. Read the current design and name, in four lines, what it is for, what works and stays, what reads as generated (with slop IDs), and what is broken (with gate IDs).
+2. Read the current design and name, in four lines, what it is for, what works and stays, what reads as generated (with slop IDs and the stack count), and what is broken (with gate IDs). Then write the five direction lines ([ux](references/ux.md#direction)) the new look will follow.
 3. Ask once: what must stay, what feels wrong, anything new to show. Skip if the request already says.
 4. Rebuild, then run steps 5 to 6 of build (gates, review).
 5. Take the **after inventory**, diff it against the before inventory, and report every item lost or changed. Anything lost without the owner's approval is restored before hand-back.
@@ -80,7 +80,7 @@ For `/smak redesign <path>`. Rebuild the look; keep the content and the wiring. 
 
 For `/smak frame <idea or path>`. UX thinking only: **write no code and change no UI files.** Follow [ux](references/ux.md) § Frame. If given a path, read it first and frame the existing thing.
 
-Write `.smak/brief.md` in the project with: who it's for, the job to be done, the core flow (numbered steps), states (empty, loading, error, success, and partial when relevant), accessibility needs, anti-patterns to avoid (with IDs from [anti-patterns](references/anti-patterns.md)), and open questions. If the file exists, update the sections that changed and keep the rest. End with the one question whose answer most changes the design.
+Write `.smak/brief.md` in the project with: who it's for, the job to be done, the direction (five lines), the core flow (numbered steps), states (empty, loading, error, success, and partial when relevant), accessibility needs, anti-patterns to avoid (with IDs from [anti-patterns](references/anti-patterns.md)), and open questions. If the file exists, update the sections that changed and keep the rest. End with the one question whose answer most changes the design.
 
 ## note
 
@@ -111,7 +111,7 @@ End every build or redesign with a short report:
 
 - **Files** changed or created.
 - **Gates:** `Floor: n fail` (must be 0) · `Reflex: n fixed, n overridden (IDs)` · `Finish: n open (IDs)`.
-- **Slop removed:** IDs, if any.
+- **Slop removed:** IDs, if any, and the stack count before and after.
 - **Review:** subagent or self, its verdict, what you changed.
 - **Placeholders:** every fact or picture still missing, and where it goes.
 - **Not done:** anything skipped, plus states the backend has no logic for.

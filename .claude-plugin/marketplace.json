@@ -6,7 +6,7 @@
     {
       "name": "grepp",
       "source": "./",
-      "description": "Personal skills: smak (design) and ship-it (straight to main).",
+      "description": "Personal skills: smak (design), rensa (code cleanup) and ship-it (straight to main).",
       "version": "0.2.0",
       "category": "productivity"
     }
