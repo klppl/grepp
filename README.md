@@ -5,6 +5,12 @@ My personal skills for coding agents, one folder each under `skills/`. Each foll
 | Skill | What it does |
 | --- | --- |
 | [smak](skills/smak/SKILL.md) | Design: UI that looks deliberate instead of generated, with the user problem thought through first. Go + HTMX, static sites, SwiftUI. |
+| [snickra](skills/snickra/SKILL.md) | Code: how I write Go (stdlib first, chi, HTMX, pure-Go SQLite, slog, behind Cloudflare Tunnel) and Swift (SwiftUI, menu-bar apps). Errors, tests, web security, SQLite, CLIs, modernising, review. |
+| [felsok](skills/felsok/SKILL.md) | Debugging: root cause before any fix, one hypothesis at a time, stop after three failed fixes. Knows where to look in my stack. |
+| [bevis](skills/bevis/SKILL.md) | Proof before "done": run the command that proves a claim, read it, report it. Sets the hand-back format. |
+| [titta](skills/titta/SKILL.md) | Look at pages in a real browser: widths, light and dark, console errors, failed requests, focus order, screenshots. |
+| [lansera](skills/lansera/SKILL.md) | Release Apple apps: notarised GitHub releases or App Store Connect, version bump, What's New from git, review-risk check. |
+| [synas](skills/synas/SKILL.md) | SEO for my own sites: crawling, one host, real 404s, titles, lang and hreflang, sitemaps, JSON-LD, AI crawler policy, private apps kept out. Cloudflare static sites and Go apps, Swedish first. No ranking promises. |
 | [rensa](skills/rensa/SKILL.md) | Code: find and remove AI coding slop (rebuilt helpers, one-implementation interfaces, swallowed errors, narrating comments) without changing behaviour. Report first, tests decide. Go first. |
 | [ship-it](skills/ship-it/SKILL.md) | Ship everything straight to `main`: commit in every worktree, rebase and push each branch, then remove the worktrees and delete the shipped branches. No pull request. |
 
@@ -26,6 +32,46 @@ To add a skill: make `skills/<name>/SKILL.md`, run `scripts/validate.sh`, then `
 ```
 
 Ships the whole repo. Commits uncommitted changes in every worktree (leaving secret-looking files out), then for each local branch in turn: rebases onto `origin/main`, runs the checks the project's AGENTS.md names, and pushes with `git push origin HEAD:main`. Afterwards it fast-forwards the main checkout, removes the linked worktrees, and deletes the shipped local branches and their remote copies. It never force-pushes, never opens a PR, never uses `--force` or `branch -D`, and stops on conflicts or failed checks. Text after the command is a hint for the commit messages, or names branches to leave out (`/ship-it skip experiment`).
+
+## snickra, felsok, bevis
+
+```
+/snickra review              review this branch's Go or Swift changes
+/snickra modernize           bring code up to the Go version in go.mod
+/felsok the inbox stops syncing after a restart
+/bevis
+```
+
+snickra also works without a command: agents load it when writing Go or Swift. Declined modernisation suggestions are kept in `.snickra/ignore.md` in the project. felsok and bevis load on their own when debugging or before claiming something is done.
+
+## titta
+
+```
+/titta check the settings page at all widths
+```
+
+Needs Playwright once per machine: `npm install --prefix ~/.cache/grepp-titta playwright`. It uses the installed Google Chrome. The script is `skills/titta/scripts/titta.cjs`.
+
+## lansera
+
+```
+/lansera tangent 1.3.0
+/lansera only the What's New for uppdatera
+```
+
+Asks before uploading, submitting, tagging or publishing a release. Notarisation and App Store Connect credentials are looked up in the keychain, never printed.
+
+## synas
+
+```
+/synas                       audit the site in this repo, live and source
+/synas https://nder.se       audit a live site
+/synas page https://kuriosakartan.se/plats/gamla-uppsala
+/synas fix Y-04 Y-12         fix approved findings in the repo
+/synas ai                    AI crawler policy and quotable pages
+```
+
+Reports first, with check IDs (Y-01 to Y-72 in `skills/synas/references/checks.md`) and the evidence for each. Fetches gently and stops at bot protection. Cloudflare dashboard, DNS and Search Console changes are written out for me, not made.
 
 ## rensa
 

@@ -48,11 +48,43 @@ The skills here are written from scratch, in their own words. These projects sha
 - The idea behind rensa: AI code slop is code that works but makes the repo worse, and the test suite decides what "behaviour unchanged" means.
 - Its rules: report before rewriting, no tests means report only, one kind of fix per commit, search the repo before judging duplication, and a list of look-alikes to leave alone.
 
+## cc-skills-golang (github.com/samber/cc-skills-golang, MIT License)
+
+- The topics and many rules in snickra's Go references: error creation and wrapping, handling an error once, slog; table tests and test layout; security thinking (trust boundaries, tracing data before reporting); database rules (placeholders, contexts, closing rows, transactions); CLI conventions (stdout versus stderr, exit codes, signals); modernising by Go version with a file of declined suggestions.
+
+## superpowers (github.com/obra/superpowers, MIT License)
+
+- felsok: root cause before fixes, evidence at each component boundary, one hypothesis at a time, a failing test before the fix, and stopping after three failed fixes to question the design.
+- bevis: no completion claim without fresh evidence, and the table of what does and doesn't prove a claim.
+
+## webapp-testing (github.com/anthropics/skills, Apache License 2.0)
+
+- titta: checking local web apps in a real browser with Playwright, reading the rendered page before acting, waiting for the network to settle, and treating helper scripts as black boxes. titta's script is new code, not taken from it.
+
+## SwiftUI Pro (github.com/twostraws/SwiftUI-Agent-Skill by Paul Hudson, MIT License)
+
+- The areas and many rules in snickra's Swift reference: modern SwiftUI API, data flow with `@Observable`, navigation, concurrency and hygiene, and the review output grouped by file with before/after fixes.
+
+## App Store Changelog (github.com/Dimillian/Skills by Thomas Ricouard, MIT License)
+
+- lansera's What's New step: collect commits since the last tag, keep only what users notice, one plain sentence per item.
+
+## App Store Review (github.com/3paws-ai/mobile-ai-skills, MIT License)
+
+- The areas in lansera's review check: completeness, privacy manifest, permission priming, export compliance, entitlements and device family, purchases, and listing limits.
+
+## claude-seo (github.com/AgricIDaniel/claude-seo, MIT License)
+
+- The shape of synas: an audit across crawling, indexing, the page head, content, structured data, images, languages and AI search, with findings ranked by priority and carrying their evidence.
+- Separating crawlers by purpose (search, training, user-triggered) and treating llms.txt as optional with no proven effect.
+- Honest-reporting rules: no promised rankings or citations, length limits as display heuristics, judging an image by the format actually served, stopping at bot protection instead of getting around it.
+
 ## Standards and docs
 
 - [Agent Skills specification](https://agentskills.io/specification) for the folder and frontmatter format.
 - Agent skill locations from the Claude Code, Codex and Antigravity docs (sources listed in `install.sh`).
 - WCAG 2.2 and Apple's Human Interface Guidelines for the accessibility floor.
+- Google Search Central and Cloudflare's developer docs for synas's search and platform facts (Workers static assets routing, preview URLs, managed robots.txt).
 
 ## License
 

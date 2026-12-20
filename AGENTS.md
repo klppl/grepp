@@ -4,7 +4,7 @@ Rules for any coding agent editing this repo. If you were asked to *use* a skill
 
 ## Layout
 
-- `skills/<name>/SKILL.md`: one folder per skill; the folder name is the command. Today: `smak` (design), `rensa` (code cleanup) and `ship-it` (ship every worktree and branch straight to main, then clean up).
+- `skills/<name>/SKILL.md`: one folder per skill; the folder name is the command. Today: `smak` (design), `snickra` (Go and Swift craft), `rensa` (code cleanup), `felsok` (debugging), `bevis` (proof before done), `titta` (browser checks), `lansera` (Apple releases), `synas` (SEO) and `ship-it` (ship every worktree and branch straight to main, then clean up).
 - `skills/<name>/references/`: optional, loaded only when that skill's SKILL.md says so.
 - `install.sh`: symlinks every skill folder into each agent. `scripts/validate.sh`: structural checks for every skill, run in CI.
 - `docs/<skill>/`: for the owner, not loaded by agents.
@@ -33,6 +33,19 @@ Rules for any coding agent editing this repo. If you were asked to *use* a skill
 1. **Behaviour preservation and the test gate are the point.** Never add a path that edits code without a passing test run before and after.
 2. **IDs are stable.** `K-` IDs in `references/catalog.md` are never renumbered or reused; retire by striking through, as in smak.
 3. **Language-neutral core, Go first.** Examples lead with Go; other languages are named where the pattern looks different.
+
+## Rules for snickra, felsok, bevis, titta, lansera
+
+1. **Tuned to the owner.** These encode the owner's stack (Go + HTMX + SQLite behind Cloudflare Tunnel, SwiftUI apps) and paths (`~/DEV/infra-config`). Keep them specific; generic advice belongs elsewhere.
+2. **No unverified version claims.** Only name an API or tool behaviour with the Go or Swift version that introduced it when you have checked it; otherwise point to the release notes.
+3. **lansera asks before outward steps** (upload, submit for review, tag push, GitHub release). Don't remove those prompts.
+4. **titta's script stays dependency-light:** Node with the `playwright` package installed outside any project, the system Chrome first. Test it after any change against a throwaway page.
+
+## Rules for synas
+
+1. **Honest about SEO.** No ranking, traffic or citation promises, no scores, no invented statistics. Dated facts (search features, crawler names, Cloudflare settings) name where to check them.
+2. **IDs are stable.** `Y-` IDs in `references/checks.md` are never renumbered or reused; retire by striking through.
+3. **Gentle and report-first.** Keep the slow, sequential fetching and the stop on bot protection; never add user-agent spoofing. Dashboard, DNS and Search Console steps stay with the owner.
 
 ## Rules for ship-it
 

@@ -4,6 +4,13 @@ Semver-ish; see docs/smak/CUSTOMIZING.md § Versioning. Newest first. Lines star
 
 ## Unreleased
 
+- synas 0.1.0: new skill. SEO for the owner's sites (Cloudflare static assets, Go html/template + HTMX behind Cloudflare Tunnel, Swedish and English): audit, `page`, `fix` and `ai` commands, check catalog Y-01 to Y-72 with fixes per stack, honest reporting and gentle fetching.
+- snickra 0.1.0: new skill. The owner's Go and Swift practice: errors and slog, stdlib tests, web security behind Cloudflare Tunnel, pure-Go SQLite, flag-based CLIs and containers, version-aware modernising (with `.snickra/ignore.md`), SwiftUI code. `review` and `modernize` commands.
+- felsok 0.1.0: new skill. Root cause before any fix, with where to look in the owner's stack.
+- bevis 0.1.0: new skill. Evidence before claims, proof per kind of claim, and the owner's hand-back format.
+- titta 0.1.0: new skill. Browser checks across widths and colour schemes with a bundled Playwright script that uses the system Chrome.
+- lansera 0.1.0: new skill. Apple releases: notarised GitHub releases and App Store Connect uploads, What's New from git, and a review-risk check.
+
 - rensa 0.1.0: new skill. Reports AI coding slop (catalog K-01 to K-16: rebuilt helpers, speculative structure, swallowed errors, noise, weak tests), fixes approved findings one pattern at a time behind the test suite, and has a `guard` mode for new work. Go first.
 - smak 0.2.0: a Direction step (product, character, world, moment, signature) in build, redesign and frame briefs; slop catalog S-26 to S-43 (the "tasteful escape" looks, component and motion tells, in-app tells such as stock errors, empty states and KPI card rows); judging by the stack of tells; F-01 now also covers unbacked trust claims; the review checks the stack and the direction.
 
