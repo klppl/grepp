@@ -13,7 +13,7 @@ Evidence to gather in the owner's stack, by layer. Collect before changing anyth
 
 ## HTMX pages
 
-- Open the browser's network panel (or use [titta](../../titta/SKILL.md)): check the request was sent, its method, headers (`HX-Request`, the CSRF token) and the response status and body.
+- Open the browser's network panel (or use the `titta` skill): check the request was sent, its method, headers (`HX-Request`, the CSRF token) and the response status and body.
 - The swap does nothing: the `hx-target` selector matches no element, the response is a full page where a fragment was expected, or the status is not 2xx (HTMX doesn't swap 4xx and 5xx by default).
 - Works once, then breaks: the swapped HTML lost the `id` or attributes the next request targets, or an `hx-swap-oob` element has no match on the page.
 - 403 on every POST: the CSRF token or `Origin` check; compare a working form's request with the failing one.

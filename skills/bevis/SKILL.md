@@ -27,7 +27,7 @@ Before any statement that work is done, fixed, passing or live:
 | Swift is done | `swift build` and `swift test`, or `xcodebuild … build test` for the scheme, exit 0, no new warnings | the editor showing no errors |
 | A bug is fixed | a test that failed before the fix passes now, and the original steps no longer show the bug | the code changed, so it should work |
 | A regression test works | it fails with the fix reverted and passes with it | it passes once |
-| A page or screen looks right | it was rendered and looked at: a screenshot ([titta](../titta/SKILL.md), a SwiftUI preview, the app running) | the template or view compiles |
+| A page or screen looks right | it was rendered and looked at: a screenshot (the `titta` skill, a SwiftUI preview, the app running) | the template or view compiles |
 | An HTMX interaction works | the request was sent and the swap happened, in a browser or a handler test with `HX-Request` | the attribute is in the HTML |
 | A deploy worked | the live URL answers with the new version or behaviour (`curl -s <url>/healthz`, a visible change), and the container is healthy | the deploy command exited 0 |
 | A skill or docs change is valid | the repo's own check ran (`scripts/validate.sh` here) | the file was saved |

@@ -12,7 +12,7 @@
 #   4. Rule IDs are unique across gates, slop, anti-patterns and taste, use the right prefix
 #      for their file, and every ID mentioned anywhere in the skill is defined.
 #   5. taste.md still has its Learned log.
-#   6. Plugin manifests are valid JSON.
+#   6. Plugin manifests are valid JSON, and skillshare-hub.json matches the skills.
 #
 # Exit 0 when everything passes, 1 otherwise.
 
@@ -213,6 +213,13 @@ for j in "$ROOT/.claude-plugin/plugin.json" "$ROOT/.claude-plugin/marketplace.js
     fi
   fi
 done
+if command -v python3 >/dev/null 2>&1; then
+  if hub_err="$(python3 "$ROOT/scripts/hub.py" --check 2>&1)"; then
+    pass "skillshare-hub.json matches the skills"
+  else
+    fail "$hub_err"
+  fi
+fi
 
 echo
 if [ "$FAILS" -gt 0 ]; then

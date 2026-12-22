@@ -4,6 +4,8 @@ Semver-ish; see docs/smak/CUSTOMIZING.md § Versioning. Newest first. Lines star
 
 ## Unreleased
 
+- repo: Skillshare support. `skillshare-hub.json` (built by `scripts/hub.py`, checked by `validate.sh`) makes grepp a searchable hub.
+- bevis, felsok, snickra: name other skills instead of linking to their files, so each works when installed alone.
 - synas 0.1.0: new skill. SEO for the owner's sites (Cloudflare static assets, Go html/template + HTMX behind Cloudflare Tunnel, Swedish and English): audit, `page`, `fix` and `ai` commands, check catalog Y-01 to Y-72 with fixes per stack, honest reporting and gentle fetching.
 - snickra 0.1.0: new skill. The owner's Go and Swift practice: errors and slog, stdlib tests, web security behind Cloudflare Tunnel, pure-Go SQLite, flag-based CLIs and containers, version-aware modernising (with `.snickra/ignore.md`), SwiftUI code. `review` and `modernize` commands.
 - felsok 0.1.0: new skill. Root cause before any fix, with where to look in the owner's stack.

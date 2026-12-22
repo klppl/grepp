@@ -17,7 +17,7 @@ Snickra is Swedish for doing carpentry: building something solid by hand. This s
 3. **Go done means:** `gofmt -l .` prints nothing, and `go build ./... && go vet ./... && go test -race ./...` pass. Release builds use `CGO_ENABLED=0`. Run `govulncheck ./...` when dependencies change. Run `golangci-lint run` only if the project has a config for it.
 4. **Swift done means:** `swift build` and `swift test` pass for SwiftPM projects, or `xcodebuild` builds and tests the scheme for Xcode projects (regenerate with `xcodegen` first if there is a `project.yml`). No new warnings.
 5. **Secrets never in code.** Not in Go, Swift, compose files, tests or fixtures. Go reads them from the environment; Swift from the Keychain.
-6. **Small and direct.** Concrete types before interfaces, functions before frameworks. The [rensa](../rensa/SKILL.md) catalog lists what not to add.
+6. **Small and direct.** Concrete types before interfaces, functions before frameworks. The `rensa` skill's catalog lists what not to add.
 
 ## The owner's stack
 

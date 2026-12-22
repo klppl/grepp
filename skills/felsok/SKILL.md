@@ -35,7 +35,7 @@ Find similar code in the same project that works, and list every difference betw
 
 1. **A failing test first** that reproduces the bug (a unit test, a handler test, or a short script if there is no test setup). Check it fails for the right reason.
 2. **One fix** for the cause you found. No other improvements in the same change.
-3. **Verify:** the new test passes, the full suite passes, and the original symptom is gone in the real program, not just in the test. Follow [bevis](../bevis/SKILL.md) before saying it's fixed.
+3. **Verify:** the new test passes, the full suite passes, and the original symptom is gone in the real program, not just in the test. Follow the `bevis` skill before saying it's fixed.
 4. **Remove the temporary logging** you added, unless it's worth keeping as a proper `slog` line.
 
 ## Three failed fixes: stop

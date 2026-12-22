@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "name": "bevis",
+      "description": "Evidence before claims: before saying work is done, fixed, passing or deployed, run the command that proves it in this turn, read its output, and report what it showed. Gives the proof for each kind of claim in the owner's stack (Go checks, Swift builds, UI changes, HTMX, deploys, agent results) and the hand-back format the owner wants. Use before any claim of completion, before committing or shipping, and when relaying another agent's result.",
+      "source": "klppl/grepp/skills/bevis",
+      "tags": [
+        "workflow",
+        "verification"
+      ]
+    },
+    {
+      "name": "felsok",
+      "description": "Debug by finding the root cause before changing anything: reproduce, gather evidence at each boundary, one hypothesis at a time, a failing test before the fix, and stop after three failed fixes to question the design. Tuned for the owner's Go + HTMX apps in Docker behind Cloudflare Tunnel, SQLite, and SwiftUI apps. Use for any bug, failing test, flaky test, build failure or unexpected behaviour, before proposing a fix.",
+      "source": "klppl/grepp/skills/felsok",
+      "tags": [
+        "debugging"
+      ]
+    },
+    {
+      "name": "lansera",
+      "description": "Release the owner's Apple apps: macOS apps outside the store (Developer ID signing, notarisation, stapling, a zip or dmg on a GitHub release) and iOS or macOS apps to App Store Connect (archive, export, upload). Bumps version and build, writes What's New from git history in plain user language, and runs an App Store review-risk check before submitting. Use when asked to release, notarise, publish, submit or write release notes for a Swift app.",
+      "source": "klppl/grepp/skills/lansera",
+      "tags": [
+        "apple",
+        "release"
+      ]
+    },
+    {
+      "name": "rensa",
+      "description": "Find and remove AI coding slop without changing behaviour: helpers rewritten instead of reused, _v2 copies, interfaces with one implementation, swallowed errors, checks for things that cannot happen, narrating comments, tests that test mocks. Report first, fix only what is approved, gated on the test suite. Go first, also Swift, Python and TypeScript. Commands: report (default, `rensa [path]`), `fix [IDs or path]`, `guard <task>` to build something new without adding slop. Use when asked to clean up, deslop or review AI-written code beyond tests passing.",
+      "source": "klppl/grepp/skills/rensa",
+      "tags": [
+        "cleanup",
+        "review"
+      ]
+    },
+    {
+      "name": "ship-it",
+      "description": "Ship everything in the repo straight to the default branch (main) of origin, with no pull request: commit uncommitted work in every worktree, rebase every local branch onto the latest main one by one, push each to main, then remove the linked worktrees and delete the shipped branches. Works from the main checkout or from a linked git worktree (Orca, Conductor and the like). Use only when the user explicitly invokes ship-it (`/ship-it`, `$ship-it`); never on your own initiative.",
+      "source": "klppl/grepp/skills/ship-it",
+      "tags": [
+        "git",
+        "workflow"
+      ]
+    },
+    {
+      "name": "smak",
+      "description": "Personal design skill for building UI that looks deliberate, not AI-generated, and for thinking through the user problem before touching pixels. Use for UI and frontend work, landing pages, web design, HTML/CSS pages, Go html/template and HTMX views, static sites, and SwiftUI views and screens. Commands: build (default, `smak <prompt>`), `redesign <path>`, `frame <idea or path>`, `note <rule>`; bare `smak` prints help. Not for backend-only work, and never assumes React or Next.js.",
+      "source": "klppl/grepp/skills/smak",
+      "tags": [
+        "design",
+        "ui"
+      ]
+    },
+    {
+      "name": "snickra",
+      "description": "How the owner writes Go and Swift: Go 1.26+ with the standard library first, chi, html/template + HTMX embedded in one binary, pure-Go SQLite, slog, stdlib flag, CGO_ENABLED=0, behind Cloudflare Tunnel; SwiftUI apps for macOS (SwiftPM menu-bar apps) and iOS. Covers errors and logging, tests, web security, SQLite, CLIs, modernising to the module's Go version, and SwiftUI code. Use when writing, reviewing or modernising Go or Swift code. Commands: write (default, while working), `review [path]`, `modernize [path]`.",
+      "source": "klppl/grepp/skills/snickra",
+      "tags": [
+        "go",
+        "swift"
+      ]
+    },
+    {
+      "name": "synas",
+      "description": "SEO for the owner's own small sites: check and fix what decides whether a page can be found, understood and shown in search and AI answers. Static sites on Cloudflare (Workers static assets) and Go html/template + HTMX apps behind Cloudflare Tunnel, Swedish and English, .se domains. Crawling and indexing, one canonical host, real 404s, titles and descriptions, lang and hreflang, sitemaps, JSON-LD, images and speed, AI crawler policy, and keeping private apps out of search. Commands: audit (default, `synas [url or path]`), `page <url>`, `fix [IDs|all]`, `ai`, `help`. Use for SEO, search visibility, robots.txt, sitemaps, meta tags, structured data or \"why doesn't my site show up on Google\". Never promises rankings or traffic.",
+      "source": "klppl/grepp/skills/synas",
+      "tags": [
+        "seo",
+        "web"
+      ]
+    },
+    {
+      "name": "titta",
+      "description": "Look at a web page in a real browser instead of trusting the code: start the owner's Go + HTMX app or static site locally, load pages at phone, tablet and desktop widths in light and dark mode, and report screenshots, console errors, failed requests, horizontal scroll and the keyboard focus order. Drive clicks, forms and HTMX swaps when needed. Use to check that a UI change works, to give smak or a reviewer screenshots, or to reproduce a front-end bug.",
+      "source": "klppl/grepp/skills/titta",
+      "tags": [
+        "browser",
+        "testing"
+      ]
+    }
+  ]
+}

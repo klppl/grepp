@@ -24,6 +24,15 @@ Symlinks every skill into every agent it finds, so `git pull` updates them all. 
 
 As a Claude Code plugin instead: `/plugin marketplace add klppl/grepp`, then `/plugin install grepp@grepp` (commands become `/grepp:smak` and so on).
 
+With [Skillshare](https://skillshare.runkids.cc) instead: `skillshare install klppl/grepp --all -g`, then `skillshare sync`. Use `-s smak,titta` in place of `--all` to pick skills. Not `--track`: it prefixes the names (`_grepp__skills__smak`), so `/smak` stops working. To search grepp as a hub:
+
+```sh
+skillshare hub add https://raw.githubusercontent.com/klppl/grepp/main/skillshare-hub.json --label grepp
+skillshare search --hub grepp
+```
+
+Use one of the three per machine, not several: they put the same skill names in the same folders.
+
 Extra setup, once per machine:
 - **titta:** `npm install --prefix ~/.cache/grepp-titta playwright` (uses the installed Google Chrome).
 - **lansera:** Xcode, a Developer ID certificate and a `notarytool` keychain profile.
